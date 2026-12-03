@@ -1,0 +1,19 @@
+# Runtime test for dekrops/verified#404: github-actions[bot] approves a pull request with
+# GITHUB_TOKEN. Runs only when started by hand (workflow_dispatch).
+name: bot-approve
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number to approve"
+        required: true
+permissions:
+  pull-requests: write
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ inputs.pr }}
+        run: gh pr review "$PR" --approve --body "Approved by github-actions[bot] (dekrops/verified#404 runtime test)" -R "$GITHUB_REPOSITORY"
